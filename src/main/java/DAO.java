@@ -11,6 +11,6 @@ public class DAO {
 
     public static float getCourseGrade(Course course, Student student, Instant t) {
         List<Exam> wantedExamList = student.getExams().stream().filter(exam1 -> exam1.getCourse().equals(course)).toList();
-        return ((float) wantedExamList.stream().mapToDouble(exam -> exam.getGradeHistory().getGrade(t) * exam.getWeight()).sum()) / wantedExamList.stream().mapToInt(Exam::getWeight).sum();
+        return ((float) wantedExamList.stream().mapToDouble(exam -> getExamGrade(exam, student, t) * exam.getWeight()).sum()) / wantedExamList.stream().mapToInt(Exam::getWeight).sum();
     }
 }
